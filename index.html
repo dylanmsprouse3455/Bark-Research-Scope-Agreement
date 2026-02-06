@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BARK Website Research & Project Overview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --color-bg: #f8fafc;
+      --color-card: #fff;
+      --color-ink: #0f172a;
+      --color-muted: #475569;
+      --color-line: #e2e8f0;
+      --color-soft: #f1f5f9;
+      --color-accent: #2563eb;
+      --color-accent-dark: #1d4ed8;
+      --color-warn: #d97706;
+      --color-warn-light: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    html { box-sizing: border-box; font-size: 100%; }
+    *, *:before, *:after { box-sizing: inherit; }
+
+    body {
+      background: linear-gradient(135deg, var(--color-bg), var(--color-line));
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--color-ink);
+      padding: 2rem 1rem;
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--color-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-line);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, var(--color-accent));
+      color: #fff;
+      padding: 1.7rem 2rem 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2em;
+    }
+
+    .title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .chip {
+      background: #fff;
+      color: var(--color-accent-dark);
+      padding: 0.4em 1em;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 90px;
+      text-align: center;
+    }
+
+    nav[aria-label="Progress"] {
+      background: var(--color-soft);
+      height: 5px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+      transition: width 0.3s ease;
+    }
+
+    main {
+      padding: 2.2rem 2rem 2rem 2rem;
+    }
+
+    section.step {
+      display: none;
+      animation: fade 0.35s ease;
+    }
+    section.step.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.5em 0;
+    }
+
+    p, ul {
+      color: var(--color-muted);
+      margin-bottom: 1.1em;
+      line-height: 1.7;
+    }
+
+    ul { margin-left: 1.2em; }
+    li { margin-bottom: 0.5em; }
+
+    .callout {
+      background: var(--color-warn-light);
+      border: 1px solid var(--color-warn);
+      padding: 1em 1.2em;
+      border-radius: 12px;
+      margin: 1.4em 0;
+      font-size: 1rem;
+      color: var(--color-ink);
+    }
+
+    .panel {
+      background: var(--color-soft);
+      border: 1px solid var(--color-line);
+      padding: 1.1em 1.2em;
+      border-radius: 12px;
+      margin-top: 1.1em;
+      color: var(--color-ink);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2em;
+      padding-top: 1.5em;
+      border-top: 1px solid var(--color-line);
+      gap: 1em;
+    }
+
+    button, a.btn {
+      padding: 0.7em 1.5em;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background .2s, color .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-back {
+      background: var(--color-soft);
+      color: var(--color-muted);
+    }
+    .btn-back:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+      color: #fff;
+    }
+    .btn-next:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-proceed {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      text-align: center;
+    }
+    .btn-proceed:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+    }
+
+    @media (max-width: 600px) {
+      header, main { padding-left: 1em; padding-right: 1em;}
+      .wrap { border-radius: 0; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, nav, .actions, .chip { display: none; }
+      section.step { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap" role="document">
+  <header>
+    <div class="header-group">
+      <div class="title">BARK Website Review</div>
+      <div class="subtitle">Research findings &amp; project scope overview</div>
+    </div>
+    <div class="chip" id="stepLabel" aria-live="polite">Step 1 of 5</div>
+  </header>
+
+  <nav aria-label="Progress">
+    <div class="progress-bar" id="bar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+  </nav>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="step active" aria-label="Step 1">
+      <h1>Why we're here</h1>
+      <p>
+        This walkthrough summarizes what was found during initial research and outlines what a new or improved website could do for BARK.
+      </p>
+      <div class="panel">
+        Goal: clarity, trust, easier intake, and fewer confused calls or messages.
+      </div>
+      <div class="actions">
+        <span></span>
+        <button class="btn-next" data-action="next">Continue to Research Observations</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step" aria-label="Step 2">
+      <h1>Research observations</h1>
+      <p>
+        Based on what's currently visible online, some information may be outdated or incomplete.
+      </p>
+      <ul>
+        <li>Existing website is minimal and difficult to navigate</li>
+        <li>Policies, rules, and intake steps are not clearly explained</li>
+        <li>No strong visual proof of play spaces, safety, or daily routine</li>
+        <li>Social media exists but is not integrated clearly</li>
+      </ul>
+      <div class="callout">
+        This may not reflect how the business actually operates today. Verification is required.
+      </div>
+      <div class="actions">
+        <button class="btn-back" data-action="prev">Back</button>
+        <button class="btn-next" data-action="next">Continue to Key Questions</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step" aria-label="Step 3">
+      <h1>Key questions to clarify</h1>
+      <p>
+        These answers determine structure, content, and layout.
+      </p>
+      <ul>
+        <li>What services are currently offered (boarding, daycare, grooming)?</li>
+        <li>Have hours, rules, or intake requirements changed?</li>
+        <li>Do all dogs participate in group play, or are some separated?</li>
+        <li>How is temperament testing handled?</li>
+        <li>Are vaccines and spay/neuter policies the same as currently listed?</li>
+      </ul>
+      <div class="actions">
+        <button class="btn-back" data-action="prev">Back</button>
+        <button class="btn-next" data-action="next">Continue to Recommendations</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step" aria-label="Step 4">
+      <h1>Recommended website approach</h1>
+      <p>
+        Rather than patching outdated content, a clean, accurate structure is recommended.
+      </p>
+      <ul>
+        <li>Clear service breakdowns</li>
+        <li>Visual proof of safety and enrichment</li>
+        <li>Simple intake explanation</li>
+        <li>Policy clarity to reduce confusion</li>
+        <li>Mobile-friendly layout</li>
+      </ul>
+      <div class="actions">
+        <button class="btn-back" data-action="prev">Back</button>
+        <button class="btn-next" data-action="next">Continue to Project Scope</button>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step" aria-label="Step 5">
+      <h1>Project scope overview</h1>
+      <p>
+        This outlines what a typical build would include and what it would not.
+      </p>
+      <div class="panel">
+        Included: structure, service pages, policy pages, contact flow, mobile design.
+      </div>
+      <p>
+        Not included by default: advertising, ongoing social media management, third-party booking subscriptions.
+      </p>
+      <div class="actions">
+        <button class="btn-back" data-action="prev">Back</button>
+        <a href="scope-agreement.html" class="btn btn-proceed">Proceed to Service Agreement</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const steps = Array.from(document.querySelectorAll("section.step"));
+  const bar = document.getElementById("bar");
+  const stepLabel = document.getElementById("stepLabel");
+  let idx = 0;
+
+  function render() {
+    steps.forEach((s, i) => s.classList.toggle("active", i === idx));
+    bar.style.width = ((idx + 1) / steps.length * 100) + "%";
+    bar.setAttribute('aria-valuenow', ((idx + 1) / steps.length * 100));
+    stepLabel.textContent = `Step ${idx + 1} of ${steps.length}`;
+    
+    document.querySelectorAll("button[data-action]").forEach(btn => {
+      const isBack = btn.classList.contains("btn-back");
+      btn.disabled = (isBack && idx === 0) || (!isBack && idx === steps.length - 1);
+    });
+    
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("button[data-action]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.action === "next" && idx < steps.length - 1) idx++;
+      if (btn.dataset.action === "prev" && idx > 0) idx--;
+      render();
+    });
+  });
+
+  render();
+</script>
+
+</body>
+</html>

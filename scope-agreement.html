@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Service Agreement & Scope Confirmation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --color-bg: #f8fafc;
+      --color-card: #fff;
+      --color-ink: #0f172a;
+      --color-muted: #475569;
+      --color-line: #e2e8f0;
+      --color-soft: #f1f5f9;
+      --color-accent: #2563eb;
+      --color-accent-dark: #1d4ed8;
+      --color-success: #10b981;
+      --color-success-dark: #059669;
+      --color-warn: #d97706;
+      --color-warn-light: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    html { box-sizing: border-box; font-size: 100%; }
+    *, *:before, *:after { box-sizing: inherit; }
+
+    body {
+      background: linear-gradient(135deg, var(--color-bg), var(--color-line));
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--color-ink);
+      padding: 2rem 1rem;
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--color-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--color-line);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, var(--color-accent));
+      color: #fff;
+      padding: 1.7rem 2rem 1.2rem 2rem;
+    }
+
+    .header-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2em;
+    }
+
+    .title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    main {
+      padding: 2.2rem 2rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.5em 0;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: 1.5em 0 0.5em 0;
+      color: var(--color-accent);
+    }
+
+    p, li {
+      color: var(--color-muted);
+      margin-bottom: 1em;
+      line-height: 1.8;
+    }
+
+    ul, ol {
+      margin-left: 1.5em;
+      margin-bottom: 1.2em;
+    }
+
+    li {
+      margin-bottom: 0.7em;
+    }
+
+    .section-box {
+      background: var(--color-soft);
+      border: 1px solid var(--color-line);
+      padding: 1.5em;
+      border-radius: 12px;
+      margin: 1.5em 0;
+    }
+
+    .section-box h3 {
+      margin-top: 0;
+      color: var(--color-ink);
+      font-size: 1.1rem;
+    }
+
+    .pricing-box {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border: 2px solid var(--color-accent);
+      padding: 1.5em;
+      border-radius: 12px;
+      margin: 1.5em 0;
+    }
+
+    .pricing-box h3 {
+      margin-top: 0;
+      color: var(--color-accent-dark);
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8em 0;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .price-item:last-child {
+      border-bottom: none;
+    }
+
+    .price-label {
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .price-value {
+      font-size: 1.1em;
+      font-weight: 700;
+      color: var(--color-accent-dark);
+    }
+
+    .callout {
+      background: var(--color-warn-light);
+      border: 1px solid var(--color-warn);
+      padding: 1em 1.2em;
+      border-radius: 12px;
+      margin: 1.5em 0;
+      font-size: 0.95rem;
+      color: var(--color-ink);
+    }
+
+    .form-section {
+      margin-top: 2.5em;
+      padding-top: 2em;
+      border-top: 2px solid var(--color-line);
+    }
+
+    .form-group {
+      margin-bottom: 1.5em;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5em;
+      color: var(--color-ink);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.8em;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--color-ink);
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8em;
+      margin-bottom: 1em;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2em;
+      cursor: pointer;
+      accent-color: var(--color-accent);
+    }
+
+    .checkbox-label {
+      flex: 1;
+      color: var(--color-muted);
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1em;
+      margin-top: 2em;
+      padding-top: 1.5em;
+      border-top: 1px solid var(--color-line);
+    }
+
+    button, a.btn {
+      padding: 0.8em 1.8em;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background .2s, color .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--color-success), var(--color-success-dark));
+      color: #fff;
+      flex: 1;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(135deg, var(--color-success-dark), #047857);
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .success-message {
+      display: none;
+      background: #d1fae5;
+      border: 1px solid var(--color-success);
+      color: #065f46;
+      padding: 1.2em;
+      border-radius: 12px;
+      margin-bottom: 1.5em;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      header, main { padding-left: 1em; padding-right: 1em; }
+      .wrap { border-radius: 0; }
+      .actions {
+        flex-direction: column;
+      }
+      .btn-submit {
+        flex: none;
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .form-section, .actions { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap" role="document">
+  <header>
+    <div class="header-group">
+      <div class="title">Service Agreement & Scope Confirmation</div>
+      <div class="subtitle">Review terms and provide your information to proceed</div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Website Development Agreement</h1>
+    <p>
+      Thank you for reviewing our research findings. This agreement outlines the scope of work, deliverables, pricing, and terms for your website project.
+    </p>
+
+    <!-- SCOPE OF WORK -->
+    <section class="section-box">
+      <h3>📋 Scope of Work</h3>
+      <p><strong>What's Included:</strong></p>
+      <ul>
+        <li>Website structure and information architecture</li>
+        <li>Service pages with clear descriptions</li>
+        <li>Policy and intake pages</li>
+        <li>Contact form and inquiry flow</li>
+        <li>Mobile-responsive design</li>
+        <li>Professional copywriting and layout</li>
+        <li>Up to 2 rounds of revisions during development</li>
+      </ul>
+      <p><strong>What's Not Included:</strong></p>
+      <ul>
+        <li>Paid advertising or marketing campaigns</li>
+        <li>Ongoing social media management</li>
+        <li>Third-party booking system integrations</li>
+        <li>SEO optimization beyond best practices</li>
+        <li>Hosting or domain registration</li>
+      </ul>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section-box">
+      <h3>⏱️ Project Timeline</h3>
+      <ul>
+        <li><strong>Discovery & Planning:</strong> 3–5 business days</li>
+        <li><strong>Design & Development:</strong> 7–10 business days</li>
+        <li><strong>Revisions & Refinement:</strong> 3–5 business days</li>
+        <li><strong>Launch:</strong> Upon final approval</li>
+      </ul>
+      <p><em>Timeline may adjust based on feedback responsiveness and content availability.</em></p>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-box">
+      <h3>💰 Pricing & Payment</h3>
+      <div class="price-item">
+        <span class="price-label">Website Build (One-Time)</span>
+        <span class="price-value">$2,500</span>
+      </div>
+      <div class="price-item">
+        <span class="price-label">Monthly Support & Changes</span>
+        <span class="price-value">$50/month</span>
+      </div>
+      <p style="margin-top: 1.2em; margin-bottom: 0; font-size: 0.95em; color: var(--color-muted);">
+        <strong>Monthly Support includes:</strong> 10 tokens per month for updates, text changes, image replacements, and minor modifications. Unused tokens do not roll over.
+      </p>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section class="section-box">
+      <h3>📝 Terms & Conditions</h3>
+      <ul>
+        <li><strong>Payment:</strong> 50% deposit due upon agreement, 50% due upon launch.</li>
+        <li><strong>Revisions:</strong> Two rounds of revisions included. Additional revisions billed at $75/hour.</li>
+        <li><strong>Content:</strong> Client is responsible for providing accurate business information, images, and copy.</li>
+        <li><strong>Timeline:</strong> Delays in providing feedback or content may extend the project timeline.</li>
+        <li><strong>Support:</strong> Monthly support is optional and can be canceled anytime with 30 days notice.</li>
+        <li><strong>Ownership:</strong> Upon final payment, all website files and design assets are transferred to the client.</li>
+      </ul>
+    </section>
+
+    <!-- COMMUNICATION -->
+    <section class="section-box">
+      <h3>💬 Communication & Support</h3>
+      <p>
+        During the project, we'll communicate via email and text. You'll have direct access to the developer working on your site—no account managers or middlemen. We'll provide regular progress updates and ask for your feedback at key milestones.
+      </p>
+      <p>
+        After launch, monthly support subscribers can submit change requests via this form, and we'll prioritize them based on token availability.
+      </p>
+    </section>
+
+    <!-- FORM -->
+    <section class="form-section">
+      <h2>Confirm Your Information</h2>
+      <p>
+        Please provide your details below. This information helps us finalize your project scope and stay in touch throughout development.
+      </p>
+
+      <div class="success-message" id="successMessage">
+        ✓ Thank you! Your information has been received. We'll be in touch shortly to confirm next steps.
+      </div>
+
+      <form id="scopeForm" action="https://formspree.io/f/xwvqyjqz" method="POST">
+        
+        <!-- Business Name -->
+        <div class="form-group">
+          <label for="businessName">Business Name *</label>
+          <input 
+            type="text" 
+            id="businessName" 
+            name="businessName" 
+            placeholder="e.g., BARK Dog Boarding & Daycare"
+            required
+          />
+        </div>
+
+        <!-- Contact Name -->
+        <div class="form-group">
+          <label for="contactName">Your Name *</label>
+          <input 
+            type="text" 
+            id="contactName" 
+            name="contactName" 
+            placeholder="Full name"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="your@email.com"
+            required
+          />
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            placeholder="(555) 123-4567"
+            required
+          />
+        </div>
+
+        <!-- Website Address (if exists) -->
+        <div class="form-group">
+          <label for="currentWebsite">Current Website (if any)</label>
+          <input 
+            type="text" 
+            id="currentWebsite" 
+            name="currentWebsite" 
+            placeholder="https://yourwebsite.com"
+          />
+        </div>
+
+        <!-- Questions or Notes -->
+        <div class="form-group">
+          <label for="notes">Questions or Notes</label>
+          <textarea 
+            id="notes" 
+            name="notes" 
+            placeholder="Anything else you'd like to share?"></textarea>
+        </div>
+
+        <!-- Agreement Checkbox -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="agree" name="agreement" required />
+          <label for="agree" class="checkbox-label">
+            I have read and agree to the terms, scope, and pricing outlined above.
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-submit">Submit & Confirm</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Simple Formspree success handler (optional, for SPA feel)
+  document.getElementById('scopeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var form = this;
+    var data = new FormData(form);
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        form.style.display = 'none';
+        document.getElementById('successMessage').classList.add('show');
+      } else {
+        response.json().then(data => {
+          alert(data.error || 'Submission failed. Please try again.');
+        });
+      }
+    }).catch(() => {
+      alert('Submission failed. Please check your connection and try again.');
+    });
+  });
+</script>
+
+</body>
+</html>
